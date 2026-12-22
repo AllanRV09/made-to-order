@@ -15,6 +15,7 @@ model Business {
   customers Customer[]
   products  Product[]
   options   Option[]
+  orders    Order[]
 }
 
 model User {
@@ -36,6 +37,7 @@ model Customer {
   phone      String?
   notes      String?
   createdAt  DateTime @default(now())
+  orders     Order[]
 
   @@index([businessId, name])
 }
@@ -48,29 +50,32 @@ model Product {
   active     Boolean       @default(true)
   createdAt  DateTime      @default(now())
   sizes      ProductSize[]
+  orderItems OrderItem[]
 
   @@index([businessId])
 }
 
 model ProductSize {
-  id        String  @id @default(cuid())
-  productId String
-  product   Product @relation(fields: [productId], references: [id])
-  name      String
-  price     Int
-  active    Boolean @default(true)
+  id         String      @id @default(cuid())
+  productId  String
+  product    Product     @relation(fields: [productId], references: [id])
+  name       String
+  price      Int
+  active     Boolean     @default(true)
+  orderItems OrderItem[]
 
   @@index([productId])
 }
 
 model Option {
-  id         String     @id @default(cuid())
-  businessId String
-  business   Business   @relation(fields: [businessId], references: [id])
-  type       OptionType
-  name       String
-  extraPrice Int        @default(0)
-  active     Boolean    @default(true)
+  id               String            @id @default(cuid())
+  businessId       String
+  business         Business          @relation(fields: [businessId], references: [id])
+  type             OptionType
+  name             String
+  extraPrice       Int               @default(0)
+  active           Boolean           @default(true)
+  orderItemOptions OrderItemOption[]
 
   @@index([businessId, type])
 }
@@ -79,4 +84,78 @@ enum OptionType {
   FILLING
   FROSTING
   DECORATION
+}
+
+enum OrderStatus {
+  PENDING
+  IN_PROGRESS
+  READY
+  DELIVERED
+  CANCELLED
+}
+
+model Order {
+  id         String      @id @default(cuid())
+  businessId String
+  business   Business    @relation(fields: [businessId], references: [id])
+  customerId String
+  customer   Customer    @relation(fields: [customerId], references: [id])
+  status     OrderStatus @default(PENDING)
+  pickupDate DateTime    @db.Date
+  pickupTime String?
+  notes      String?
+  createdAt  DateTime    @default(now())
+  updatedAt  DateTime    @updatedAt
+  payments   Payment[]
+  items      OrderItem[]
+
+  @@index([businessId, pickupDate])
+  @@index([customerId])
+}
+
+enum PaymentMethod {
+  SINPE
+  CASH
+  TRANSFER
+}
+
+model Payment {
+  id      String        @id @default(cuid())
+  orderId String
+  order   Order         @relation(fields: [orderId], references: [id])
+  amount  Int
+  method  PaymentMethod
+  paidAt  DateTime      @default(now())
+
+  @@index([orderId])
+}
+
+model OrderItem {
+  id            String            @id @default(cuid())
+  orderId       String
+  order         Order             @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  productId     String?
+  product       Product?          @relation(fields: [productId], references: [id])
+  productSizeId String?
+  productSize   ProductSize?      @relation(fields: [productSizeId], references: [id])
+  productName   String?
+  sizeName      String?
+  basePrice     Int?
+  notes         String?
+  options       OrderItemOption[]
+
+  @@index([orderId])
+}
+
+model OrderItemOption {
+  id          String      @id @default(cuid())
+  orderItemId String
+  orderItem   OrderItem   @relation(fields: [orderItemId], references: [id], onDelete: Cascade)
+  optionId    String?
+  option      Option?     @relation(fields: [optionId], references: [id])
+  type        OptionType?
+  name        String
+  extraPrice  Int         @default(0)
+
+  @@index([orderItemId])
 }
