@@ -28,7 +28,9 @@ export default function HomePage() {
           Nuevo pedido
         </Button>
         <form action={logOut}>
-          <Button type="submit" fullWidth>Cerrar sesión</Button>
+          <Button type="submit" fullWidth>
+            Cerrar sesión
+          </Button>
         </form>
       </Stack>
     </Container>
