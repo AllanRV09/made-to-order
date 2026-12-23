@@ -141,6 +141,7 @@ model OrderItem {
   productName   String?
   sizeName      String?
   basePrice     Int?
+  quantity      Int               @default(1)
   notes         String?
   options       OrderItemOption[]
 
