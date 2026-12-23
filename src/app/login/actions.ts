@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import { getAdminAuth } from "@/lib/firebase-admin";
 import { prisma } from "@/lib/prisma";
 import { SESSION_COOKIE, SESSION_DURATION_MS } from "@/lib/session-cookie";
+import { redirect } from "next/navigation";
 
 const NO_ACCESS = "Esta cuenta no tiene acceso. Pedile ayuda al administrador.";
 
@@ -63,4 +64,11 @@ export async function signIn(
   });
 
   return { error: null };
+}
+
+export async function logOut() {
+  const cookieStore = await cookies();
+  cookieStore.delete(SESSION_COOKIE);
+
+  redirect("/login");
 }
