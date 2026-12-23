@@ -1,16 +1,18 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { FirebaseError } from "firebase/app";
-import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
+import { GoogleAuthProvider, signInWithPopup, signOut } from "firebase/auth";
 import Alert from "@mui/material/Alert";
 import Button from "@mui/material/Button";
 import Stack from "@mui/material/Stack";
 import { getFirebaseAuth } from "@/lib/firebase-client";
+import { signIn } from "./actions";
 
 export default function GoogleLoginButton() {
+  const router = useRouter();
   const [loading, setLoading] = useState(false);
-  const [userName, setUserName] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   async function handleClick() {
@@ -18,11 +20,22 @@ export default function GoogleLoginButton() {
     setError(null);
 
     try {
-      const result = await signInWithPopup(
-        getFirebaseAuth(),
-        new GoogleAuthProvider(),
-      );
-      setUserName(result.user.displayName);
+      const auth = getFirebaseAuth();
+      const provider = new GoogleAuthProvider();
+      provider.setCustomParameters({ prompt: "select_account" });
+
+      const { user } = await signInWithPopup(auth, provider);
+      const idToken = await user.getIdToken();
+      // The server session replaces the browser one
+      await signOut(auth);
+
+      const result = await signIn(idToken);
+
+      if (result.error) {
+        setError(result.error);
+      } else {
+        router.replace("/");
+      }
     } catch (err) {
       const closedByUser =
         err instanceof FirebaseError &&
@@ -49,7 +62,6 @@ export default function GoogleLoginButton() {
         Entrar con Google
       </Button>
       {error && <Alert severity="error">{error}</Alert>}
-      {userName && <Alert severity="success">Hola, {userName}</Alert>}
     </Stack>
   );
 }

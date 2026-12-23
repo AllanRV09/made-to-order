@@ -1,17 +1,14 @@
 import { Suspense } from "react";
-import { connection } from "next/server";
-import { prisma } from "@/lib/prisma";
 import Button from "@mui/material/Button";
 import Container from "@mui/material/Container";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
+import { requireUser } from "@/lib/session";
 
-// Temporary: the business will come from the signed-in user
 async function BusinessName() {
-  await connection();
-  const business = await prisma.business.findFirst();
+  const user = await requireUser();
 
-  return business?.name ?? "Sin negocio registrado";
+  return user.business.name;
 }
 
 export default function HomePage() {
