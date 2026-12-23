@@ -20,7 +20,7 @@ model Business {
 
 model User {
   id          String   @id @default(cuid())
-  firebaseUid String   @unique
+  firebaseUid String?  @unique
   email       String   @unique
   businessId  String
   business    Business @relation(fields: [businessId], references: [id])
