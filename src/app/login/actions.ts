@@ -7,22 +7,38 @@ import { SESSION_COOKIE, SESSION_DURATION_MS } from "@/lib/session-cookie";
 
 const NO_ACCESS = "Esta cuenta no tiene acceso. Pedile ayuda al administrador.";
 
+// The user sees one generic message; the real reason stays in the server logs
+function rejectSignIn(reason: string, error?: unknown) {
+  console.error(`Sign-in rejected: ${reason}`, error ?? "");
+  return { error: NO_ACCESS };
+}
+
 export async function signIn(
   idToken: string,
 ): Promise<{ error: string | null }> {
   const auth = getAdminAuth();
-  const token = await auth.verifyIdToken(idToken).catch(() => null);
 
-  if (!token?.email || !token.email_verified) {
-    return { error: NO_ACCESS };
+  let token;
+  try {
+    token = await auth.verifyIdToken(idToken);
+  } catch (error) {
+    return rejectSignIn("invalid ID token", error);
+  }
+
+  if (!token.email || !token.email_verified) {
+    return rejectSignIn("missing or unverified email");
   }
 
   const user = await prisma.user.findUnique({
     where: { email: token.email.toLowerCase() },
   });
 
-  if (!user || (user.firebaseUid && user.firebaseUid !== token.uid)) {
-    return { error: NO_ACCESS };
+  if (!user) {
+    return rejectSignIn("email is not invited");
+  }
+
+  if (user.firebaseUid && user.firebaseUid !== token.uid) {
+    return rejectSignIn("email linked to another account");
   }
 
   // First sign-in: link the invited email to its Firebase account
