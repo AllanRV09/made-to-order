@@ -5,6 +5,7 @@ import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { requireUser } from "@/lib/session";
 import { logOut } from "./login/actions";
+import ButtonLink from "@/components/button-link";
 
 async function BusinessName() {
   const user = await requireUser();
@@ -27,6 +28,14 @@ export default function HomePage() {
         <Button variant="contained" size="large" fullWidth>
           Nuevo pedido
         </Button>
+        <ButtonLink
+          href="/customers"
+          variant="outlined"
+          size="large"
+          fullWidth
+        >
+          Clientes
+        </ButtonLink>
         <form action={logOut}>
           <Button type="submit" fullWidth>
             Cerrar sesión
