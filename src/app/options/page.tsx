@@ -10,6 +10,7 @@ import ListItem from "@mui/material/ListItem";
 import ListItemText from "@mui/material/ListItemText";
 import { formatMoney } from "@/lib/format-money";
 import { optionTypeLabels } from "./option-type-labels";
+import ListItemLink from "@/components/list-item-link";
 
 async function OptionList() {
   const user = await requireUser();
@@ -24,11 +25,13 @@ async function OptionList() {
   ) : (
     <List>
       {options.map((option) => (
-        <ListItem key={option.id}>
-          <ListItemText
-            primary={option.name}
-            secondary={`${optionTypeLabels[option.type]} · +${formatMoney(option.extraPrice)}`}
-          />
+        <ListItem key={option.id} divider disablePadding>
+          <ListItemLink href={`/options/${option.id}`}>
+            <ListItemText
+              primary={option.name}
+              secondary={`${optionTypeLabels[option.type]} · +${formatMoney(option.extraPrice)}`}
+            />
+          </ListItemLink>
         </ListItem>
       ))}
     </List>
