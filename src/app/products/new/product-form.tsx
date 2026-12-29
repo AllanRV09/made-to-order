@@ -1,0 +1,35 @@
+"use client";
+
+import { useActionState } from "react";
+import Button from "@mui/material/Button";
+import Stack from "@mui/material/Stack";
+import TextField from "@mui/material/TextField";
+import { createProduct } from "../actions";
+
+export default function ProductForm() {
+  const [state, formAction, isPending] = useActionState(createProduct, {});
+
+  return (
+    <form action={formAction} noValidate autoComplete="off">
+      <Stack spacing={3}>
+        <TextField
+          name="name"
+          label="Nombre"
+          required
+          defaultValue={state.values?.name}
+          error={Boolean(state.errors?.name)}
+          helperText={state.errors?.name?.[0]}
+        />
+        <Button
+          type="submit"
+          variant="contained"
+          size="large"
+          fullWidth
+          disabled={isPending}
+        >
+          {isPending ? "Guardando..." : "Guardar"}
+        </Button>
+      </Stack>
+    </form>
+  );
+}
