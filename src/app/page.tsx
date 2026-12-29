@@ -31,6 +31,9 @@ export default function HomePage() {
         <ButtonLink href="/customers" variant="outlined" size="large" fullWidth>
           Clientes
         </ButtonLink>
+        <ButtonLink href="/products" variant="outlined" size="large" fullWidth>
+          Productos
+        </ButtonLink>
         <ButtonLink href="/options" variant="outlined" size="large" fullWidth>
           Opciones
         </ButtonLink>
