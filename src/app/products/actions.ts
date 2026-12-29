@@ -28,10 +28,10 @@ export async function createProduct(
     return { errors: z.flattenError(result.error).fieldErrors, values };
   }
 
-  await prisma.product.create({
+  const product = await prisma.product.create({
     data: { ...result.data, businessId: user.businessId },
   });
 
   revalidatePath("/products");
-  redirect("/products");
+  redirect(`/products/${product.id}`);
 }

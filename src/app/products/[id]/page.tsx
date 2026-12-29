@@ -7,6 +7,7 @@ import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import SizeForm from "./size-form";
 
 type ProductPageProps = { params: Promise<{ id: string }> };
 
@@ -48,6 +49,7 @@ async function ProductDetail({ params }: ProductPageProps) {
           </Stack>
         ))
       )}
+      <SizeForm productId={product.id} />
     </Stack>
   );
 }
