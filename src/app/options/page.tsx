@@ -17,7 +17,7 @@ async function OptionList() {
 
   const options = await prisma.option.findMany({
     where: { businessId: user.businessId },
-    orderBy: [{ type: "asc" }, { name: "asc" }],
+    orderBy: [{ active: "desc" }, { type: "asc" }, { name: "asc" }],
   });
 
   return options.length === 0 ? (
@@ -26,9 +26,14 @@ async function OptionList() {
     <List>
       {options.map((option) => (
         <ListItem key={option.id} divider disablePadding>
-          <ListItemLink href={`/options/${option.id}`}>
+          <ListItemLink
+            href={`/options/${option.id}`}
+            sx={{ opacity: option.active ? 1 : 0.6 }}
+          >
             <ListItemText
-              primary={option.name}
+              primary={
+                option.active ? option.name : `${option.name} (desactivada)`
+              }
               secondary={`${optionTypeLabels[option.type]} · +${formatMoney(option.extraPrice)}`}
             />
           </ListItemLink>

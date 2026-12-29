@@ -73,3 +73,23 @@ export async function updateOption(
   revalidatePath("/options");
   redirect("/options");
 }
+
+export async function setOptionActive(optionId: string, active: boolean) {
+  const user = await requireUser();
+
+  const option = await prisma.option.findUnique({
+    where: { id: optionId, businessId: user.businessId },
+  });
+
+  if (!option) {
+    notFound();
+  }
+
+  await prisma.option.update({
+    where: { id: option.id },
+    data: { active },
+  });
+
+  revalidatePath("/options");
+  redirect("/options");
+}

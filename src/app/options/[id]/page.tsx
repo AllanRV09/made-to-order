@@ -7,7 +7,8 @@ import Typography from "@mui/material/Typography";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import OptionForm from "../option-form";
-import { updateOption } from "../actions";
+import { setOptionActive, updateOption } from "../actions";
+import Button from "@mui/material/Button";
 
 type OptionPageProps = { params: Promise<{ id: string }> };
 
@@ -24,14 +25,26 @@ async function EditOption({ params }: OptionPageProps) {
   }
 
   return (
-    <OptionForm
-      action={updateOption.bind(null, option.id)}
-      initialValues={{
-        type: option.type,
-        name: option.name,
-        extraPrice: String(option.extraPrice),
-      }}
-    />
+    <Stack spacing={3}>
+      <OptionForm
+        action={updateOption.bind(null, option.id)}
+        initialValues={{
+          type: option.type,
+          name: option.name,
+          extraPrice: String(option.extraPrice),
+        }}
+      />
+      <form action={setOptionActive.bind(null, option.id, !option.active)}>
+        <Button
+          type="submit"
+          color={option.active ? "error" : "primary"}
+          size="large"
+          fullWidth
+        >
+          {option.active ? "Desactivar" : "Activar"}
+        </Button>
+      </form>
+    </Stack>
   );
 }
 
