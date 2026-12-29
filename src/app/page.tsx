@@ -28,13 +28,11 @@ export default function HomePage() {
         <Button variant="contained" size="large" fullWidth>
           Nuevo pedido
         </Button>
-        <ButtonLink
-          href="/customers"
-          variant="outlined"
-          size="large"
-          fullWidth
-        >
+        <ButtonLink href="/customers" variant="outlined" size="large" fullWidth>
           Clientes
+        </ButtonLink>
+        <ButtonLink href="/options" variant="outlined" size="large" fullWidth>
+          Opciones
         </ButtonLink>
         <form action={logOut}>
           <Button type="submit" fullWidth>
