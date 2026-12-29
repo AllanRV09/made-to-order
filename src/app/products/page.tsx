@@ -8,6 +8,7 @@ import { prisma } from "@/lib/prisma";
 import List from "@mui/material/List";
 import ListItem from "@mui/material/ListItem";
 import { formatMoney } from "@/lib/format-money";
+import ListItemLink from "@/components/list-item-link";
 
 async function ProductList() {
   const user = await requireUser();
@@ -23,32 +24,34 @@ async function ProductList() {
   ) : (
     <List>
       {products.map((product) => (
-        <ListItem key={product.id} divider>
-          <Stack spacing={0.5} sx={{ width: "100%" }}>
-            <Typography>{product.name}</Typography>
-            {product.sizes.length === 0 ? (
-              <Typography variant="body2" sx={{ color: "text.secondary" }}>
-                Sin tamaños
-              </Typography>
-            ) : (
-              product.sizes.map((size) => (
-                <Stack
-                  key={size.id}
-                  direction="row"
-                  spacing={2}
-                  sx={{
-                    justifyContent: "space-between",
-                    color: "text.secondary",
-                  }}
-                >
-                  <Typography variant="body2">{size.name}</Typography>
-                  <Typography variant="body2">
-                    {formatMoney(size.price)}
-                  </Typography>
-                </Stack>
-              ))
-            )}
-          </Stack>
+        <ListItem key={product.id} divider disablePadding>
+          <ListItemLink href={`/products/${product.id}`}>
+            <Stack spacing={0.5} sx={{ width: "100%" }}>
+              <Typography>{product.name}</Typography>
+              {product.sizes.length === 0 ? (
+                <Typography variant="body2" sx={{ color: "text.secondary" }}>
+                  Sin tamaños
+                </Typography>
+              ) : (
+                product.sizes.map((size) => (
+                  <Stack
+                    key={size.id}
+                    direction="row"
+                    spacing={2}
+                    sx={{
+                      justifyContent: "space-between",
+                      color: "text.secondary",
+                    }}
+                  >
+                    <Typography variant="body2">{size.name}</Typography>
+                    <Typography variant="body2">
+                      {formatMoney(size.price)}
+                    </Typography>
+                  </Stack>
+                ))
+              )}
+            </Stack>
+          </ListItemLink>
         </ListItem>
       ))}
     </List>
