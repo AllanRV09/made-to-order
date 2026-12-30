@@ -29,6 +29,9 @@ async function ProductDetail({ params }: ProductPageProps) {
       <Typography variant="h4" component="h1">
         {product.name}
       </Typography>
+      <ButtonLink href={`/products/${product.id}/edit`} size="large" fullWidth>
+        Editar producto
+      </ButtonLink>
       {product.sizes.length === 0 ? (
         <Typography variant="body2" sx={{ color: "text.secondary" }}>
           Sin tamaños
@@ -54,7 +57,7 @@ async function ProductDetail({ params }: ProductPageProps) {
   );
 }
 
-export default function ProductPage({ params }: ProductPageProps) {
+export default function EditProductPage({ params }: ProductPageProps) {
   return (
     <Container component="main" maxWidth="sm" sx={{ py: 4 }}>
       <Stack spacing={3}>
