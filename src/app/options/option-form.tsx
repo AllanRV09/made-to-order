@@ -4,12 +4,22 @@ import { useActionState } from "react";
 import Button from "@mui/material/Button";
 import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
-import { createOption } from "../actions";
+import { OptionFormState } from "./actions";
 import MenuItem from "@mui/material/MenuItem";
-import { optionTypeLabels } from "../option-type-labels";
+import { optionTypeLabels } from "./option-type-labels";
 
-export default function OptionForm() {
-  const [state, formAction, isPending] = useActionState(createOption, {});
+type OptionFormProps = {
+  action: (
+    previousState: OptionFormState,
+    formData: FormData,
+  ) => Promise<OptionFormState>;
+  initialValues?: OptionFormState["values"];
+};
+
+export default function OptionForm({ action, initialValues }: OptionFormProps) {
+  const [state, formAction, isPending] = useActionState(action, {
+    values: initialValues,
+  });
 
   return (
     <form action={formAction} noValidate autoComplete="off">

@@ -15,8 +15,10 @@ async function ProductList() {
 
   const products = await prisma.product.findMany({
     where: { businessId: user.businessId },
-    include: { sizes: { orderBy: { price: "asc" } } },
-    orderBy: { name: "asc" },
+    include: {
+      sizes: { where: { active: true }, orderBy: { price: "asc" } },
+    },
+    orderBy: [{ active: "desc" }, { name: "asc" }],
   });
 
   return products.length === 0 ? (
@@ -25,9 +27,16 @@ async function ProductList() {
     <List>
       {products.map((product) => (
         <ListItem key={product.id} divider disablePadding>
-          <ListItemLink href={`/products/${product.id}`}>
+          <ListItemLink
+            href={`/products/${product.id}`}
+            sx={{ opacity: product.active ? 1 : 0.6 }}
+          >
             <Stack spacing={0.5} sx={{ width: "100%" }}>
-              <Typography>{product.name}</Typography>
+              <Typography>
+                {product.active
+                  ? product.name
+                  : `${product.name} (desactivado)`}
+              </Typography>
               {product.sizes.length === 0 ? (
                 <Typography variant="body2" sx={{ color: "text.secondary" }}>
                   Sin tamaños

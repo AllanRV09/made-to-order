@@ -3,6 +3,7 @@ import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import ButtonLink from "@/components/button-link";
 import CustomerForm from "./customer-form";
+import FreshOnVisit from "@/components/fresh-on-visit";
 
 export default function NewCustomerPage() {
   return (
@@ -11,7 +12,9 @@ export default function NewCustomerPage() {
         <Typography variant="h4" component="h1">
           Nuevo cliente
         </Typography>
-        <CustomerForm />
+        <FreshOnVisit>
+          <CustomerForm />
+        </FreshOnVisit>
         <ButtonLink href="/customers" size="large" fullWidth>
           Cancelar
         </ButtonLink>

@@ -4,10 +4,23 @@ import { useActionState } from "react";
 import Button from "@mui/material/Button";
 import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
-import { createProduct } from "../actions";
+import { ProductFormState } from "./actions";
 
-export default function ProductForm() {
-  const [state, formAction, isPending] = useActionState(createProduct, {});
+type ProductFormProps = {
+  action: (
+    previousState: ProductFormState,
+    formData: FormData,
+  ) => Promise<ProductFormState>;
+  initialValues?: ProductFormState["values"];
+};
+
+export default function ProductForm({
+  action,
+  initialValues,
+}: ProductFormProps) {
+  const [state, formAction, isPending] = useActionState(action, {
+    values: initialValues,
+  });
 
   return (
     <form action={formAction} noValidate autoComplete="off">
