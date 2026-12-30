@@ -9,6 +9,7 @@ import { Suspense } from "react";
 import Button from "@mui/material/Button";
 import ProductForm from "../../product-form";
 import { setProductActive, updateProduct } from "../../actions";
+import FreshOnVisit from "@/components/fresh-on-visit";
 
 type ProductPageProps = { params: Promise<{ id: string }> };
 
@@ -26,12 +27,14 @@ async function EditProduct({ params }: ProductPageProps) {
 
   return (
     <Stack spacing={3}>
-      <ProductForm
-        action={updateProduct.bind(null, product.id)}
-        initialValues={{
-          name: product.name,
-        }}
-      />
+      <FreshOnVisit>
+        <ProductForm
+          action={updateProduct.bind(null, product.id)}
+          initialValues={{
+            name: product.name,
+          }}
+        />
+      </FreshOnVisit>
       <ButtonLink href={`/products/${product.id}`} size="large" fullWidth>
         Cancelar
       </ButtonLink>
@@ -49,7 +52,7 @@ async function EditProduct({ params }: ProductPageProps) {
   );
 }
 
-export default function ProductPage({ params }: ProductPageProps) {
+export default function EditProductPage({ params }: ProductPageProps) {
   return (
     <Container component="main" maxWidth="sm" sx={{ py: 4 }}>
       <Stack spacing={3}>

@@ -4,6 +4,7 @@ import Typography from "@mui/material/Typography";
 import ButtonLink from "@/components/button-link";
 import OptionForm from "../option-form";
 import { createOption } from "../actions";
+import FreshOnVisit from "@/components/fresh-on-visit";
 
 export default function NewOptionPage() {
   return (
@@ -12,7 +13,9 @@ export default function NewOptionPage() {
         <Typography variant="h4" component="h1">
           Nueva opción
         </Typography>
-        <OptionForm action={createOption} />
+        <FreshOnVisit>
+          <OptionForm action={createOption} />
+        </FreshOnVisit>
         <ButtonLink href="/options" size="large" fullWidth>
           Cancelar
         </ButtonLink>

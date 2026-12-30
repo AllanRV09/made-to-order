@@ -4,6 +4,7 @@ import Typography from "@mui/material/Typography";
 import ButtonLink from "@/components/button-link";
 import ProductForm from "../product-form";
 import { createProduct } from "../actions";
+import FreshOnVisit from "@/components/fresh-on-visit";
 
 export default function NewProductPage() {
   return (
@@ -12,7 +13,9 @@ export default function NewProductPage() {
         <Typography variant="h4" component="h1">
           Nuevo producto
         </Typography>
-        <ProductForm action={createProduct} />
+        <FreshOnVisit>
+          <ProductForm action={createProduct} />
+        </FreshOnVisit>
         <ButtonLink href="/products" size="large" fullWidth>
           Cancelar
         </ButtonLink>

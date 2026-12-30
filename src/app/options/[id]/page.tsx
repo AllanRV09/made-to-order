@@ -9,6 +9,7 @@ import { Suspense } from "react";
 import OptionForm from "../option-form";
 import { setOptionActive, updateOption } from "../actions";
 import Button from "@mui/material/Button";
+import FreshOnVisit from "@/components/fresh-on-visit";
 
 type OptionPageProps = { params: Promise<{ id: string }> };
 
@@ -26,14 +27,16 @@ async function EditOption({ params }: OptionPageProps) {
 
   return (
     <Stack spacing={3}>
-      <OptionForm
-        action={updateOption.bind(null, option.id)}
-        initialValues={{
-          type: option.type,
-          name: option.name,
-          extraPrice: String(option.extraPrice),
-        }}
-      />
+      <FreshOnVisit>
+        <OptionForm
+          action={updateOption.bind(null, option.id)}
+          initialValues={{
+            type: option.type,
+            name: option.name,
+            extraPrice: String(option.extraPrice),
+          }}
+        />
+      </FreshOnVisit>
       <form action={setOptionActive.bind(null, option.id, !option.active)}>
         <Button
           type="submit"
