@@ -4,15 +4,25 @@ import { useActionState } from "react";
 import Button from "@mui/material/Button";
 import Stack from "@mui/material/Stack";
 import TextField from "@mui/material/TextField";
-import { createSize } from "./actions";
+import type { SizeFormState } from "./actions";
 
-type SizeFormProps = { productId: string };
+type SizeFormProps = {
+  action: (
+    previousState: SizeFormState,
+    formData: FormData,
+  ) => Promise<SizeFormState>;
+  initialValues?: SizeFormState["values"];
+  submitLabel: string;
+};
 
-export default function SizeForm({ productId }: SizeFormProps) {
-  const [state, formAction, isPending] = useActionState(
-    createSize.bind(null, productId),
-    {},
-  );
+export default function SizeForm({
+  action,
+  initialValues,
+  submitLabel,
+}: SizeFormProps) {
+  const [state, formAction, isPending] = useActionState(action, {
+    values: initialValues,
+  });
 
   return (
     <form action={formAction} noValidate autoComplete="off">
@@ -42,7 +52,7 @@ export default function SizeForm({ productId }: SizeFormProps) {
           fullWidth
           disabled={isPending}
         >
-          {isPending ? "Guardando..." : "Agregar tamaño"}
+          {isPending ? "Guardando..." : submitLabel}
         </Button>
       </Stack>
     </form>

@@ -15,7 +15,9 @@ async function ProductList() {
 
   const products = await prisma.product.findMany({
     where: { businessId: user.businessId },
-    include: { sizes: { orderBy: { price: "asc" } } },
+    include: {
+      sizes: { where: { active: true }, orderBy: { price: "asc" } },
+    },
     orderBy: [{ active: "desc" }, { name: "asc" }],
   });
 
