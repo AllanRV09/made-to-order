@@ -60,7 +60,6 @@ model ProductSize {
   productId  String
   product    Product     @relation(fields: [productId], references: [id])
   name       String
-  price      Int
   active     Boolean     @default(true)
   orderItems OrderItem[]
 
@@ -73,7 +72,6 @@ model Option {
   business         Business          @relation(fields: [businessId], references: [id])
   type             OptionType
   name             String
-  extraPrice       Int               @default(0)
   active           Boolean           @default(true)
   orderItemOptions OrderItemOption[]
 

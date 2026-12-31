@@ -38,7 +38,7 @@ async function EditSize({ params }: EditSizePageProps) {
       <FreshOnVisit>
         <SizeForm
           action={updateSize.bind(null, size.id)}
-          initialValues={{ name: size.name, price: String(size.price) }}
+          initialValues={{ name: size.name }}
           submitLabel="Guardar"
         />
       </FreshOnVisit>

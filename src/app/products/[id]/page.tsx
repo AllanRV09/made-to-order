@@ -1,7 +1,6 @@
 import ButtonLink from "@/components/button-link";
 import FreshOnVisit from "@/components/fresh-on-visit";
 import ListItemLink from "@/components/list-item-link";
-import { formatMoney } from "@/lib/format-money";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/session";
 import Container from "@mui/material/Container";
@@ -22,7 +21,7 @@ async function ProductDetail({ params }: ProductPageProps) {
 
   const product = await prisma.product.findUnique({
     where: { id, businessId: user.businessId },
-    include: { sizes: { orderBy: [{ active: "desc" }, { price: "asc" }] } },
+    include: { sizes: { orderBy: [{ active: "desc" }, { name: "asc" }] } },
   });
 
   if (!product) {
@@ -47,16 +46,11 @@ async function ProductDetail({ params }: ProductPageProps) {
             <ListItem key={size.id} divider disablePadding>
               <ListItemLink
                 href={`/products/${product.id}/sizes/${size.id}`}
-                sx={{
-                  justifyContent: "space-between",
-                  gap: 2,
-                  opacity: size.active ? 1 : 0.6,
-                }}
+                sx={{ opacity: size.active ? 1 : 0.6 }}
               >
                 <Typography>
                   {size.active ? size.name : `${size.name} (desactivado)`}
                 </Typography>
-                <Typography>{formatMoney(size.price)}</Typography>
               </ListItemLink>
             </ListItem>
           ))}

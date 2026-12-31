@@ -8,8 +8,8 @@ import { requireUser } from "@/lib/session";
 import { optionSchema } from "./option-schema";
 
 export type OptionFormState = {
-  errors?: { type?: string[]; name?: string[]; extraPrice?: string[] };
-  values?: { type: string; name: string; extraPrice: string };
+  errors?: { type?: string[]; name?: string[] };
+  values?: { type: string; name: string };
 };
 
 export async function createOption(
@@ -21,7 +21,6 @@ export async function createOption(
   const values = {
     type: String(formData.get("type") ?? ""),
     name: String(formData.get("name") ?? ""),
-    extraPrice: String(formData.get("extraPrice") ?? ""),
   };
 
   const result = optionSchema.safeParse(values);
@@ -56,7 +55,6 @@ export async function updateOption(
   const values = {
     type: String(formData.get("type") ?? ""),
     name: String(formData.get("name") ?? ""),
-    extraPrice: String(formData.get("extraPrice") ?? ""),
   };
 
   const result = optionSchema.safeParse(values);

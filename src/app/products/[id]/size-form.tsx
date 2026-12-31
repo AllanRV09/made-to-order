@@ -35,16 +35,6 @@ export default function SizeForm({
           error={Boolean(state.errors?.name)}
           helperText={state.errors?.name?.[0] ?? "Por ejemplo: 10 porciones"}
         />
-
-        <TextField
-          name="price"
-          label="Precio"
-          required
-          defaultValue={state.values?.price}
-          error={Boolean(state.errors?.price)}
-          helperText={state.errors?.price?.[0]}
-          slotProps={{ htmlInput: { inputMode: "numeric" } }}
-        />
         <Button
           type="submit"
           variant="contained"

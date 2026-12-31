@@ -8,7 +8,6 @@ import { prisma } from "@/lib/prisma";
 import List from "@mui/material/List";
 import ListItem from "@mui/material/ListItem";
 import ListItemText from "@mui/material/ListItemText";
-import { formatMoney } from "@/lib/format-money";
 import { optionTypeLabels } from "./option-type-labels";
 import ListItemLink from "@/components/list-item-link";
 
@@ -34,7 +33,7 @@ async function OptionList() {
               primary={
                 option.active ? option.name : `${option.name} (desactivada)`
               }
-              secondary={`${optionTypeLabels[option.type]} · +${formatMoney(option.extraPrice)}`}
+              secondary={optionTypeLabels[option.type]}
             />
           </ListItemLink>
         </ListItem>
