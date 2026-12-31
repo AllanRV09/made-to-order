@@ -32,6 +32,7 @@ async function EditProduct({ params }: ProductPageProps) {
           action={updateProduct.bind(null, product.id)}
           initialValues={{
             name: product.name,
+            optionTypes: product.optionTypes,
           }}
         />
       </FreshOnVisit>
