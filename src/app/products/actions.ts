@@ -9,7 +9,7 @@ import { productSchema } from "./product-schema";
 
 export type ProductFormState = {
   errors?: { name?: string[] };
-  values?: { name: string };
+  values?: { name: string; optionTypes: string[] };
 };
 
 export async function createProduct(
@@ -20,6 +20,7 @@ export async function createProduct(
 
   const values = {
     name: String(formData.get("name") ?? ""),
+    optionTypes: formData.getAll("optionTypes").map(String),
   };
 
   const result = productSchema.safeParse(values);
@@ -53,6 +54,7 @@ export async function updateProduct(
 
   const values = {
     name: String(formData.get("name") ?? ""),
+    optionTypes: formData.getAll("optionTypes").map(String),
   };
 
   const result = productSchema.safeParse(values);
