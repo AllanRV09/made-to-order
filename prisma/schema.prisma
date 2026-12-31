@@ -51,6 +51,7 @@ model Product {
   createdAt  DateTime      @default(now())
   sizes      ProductSize[]
   orderItems OrderItem[]
+  optionTypes OptionType[] @default([])
 
   @@index([businessId])
 }
@@ -82,6 +83,7 @@ enum OptionType {
   FILLING
   FROSTING
   DECORATION
+  FLAVOR
 }
 
 enum OrderStatus {
