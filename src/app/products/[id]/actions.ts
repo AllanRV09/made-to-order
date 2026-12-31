@@ -8,8 +8,8 @@ import { requireUser } from "@/lib/session";
 import { sizeSchema } from "./size-schema";
 
 export type SizeFormState = {
-  errors?: { name?: string[]; price?: string[] };
-  values?: { name: string; price: string };
+  errors?: { name?: string[] };
+  values?: { name: string };
 };
 
 export async function createSize(
@@ -30,7 +30,6 @@ export async function createSize(
 
   const values = {
     name: String(formData.get("name") ?? ""),
-    price: String(formData.get("price") ?? ""),
   };
 
   const result = sizeSchema.safeParse(values);
@@ -67,7 +66,6 @@ export async function updateSize(
 
   const values = {
     name: String(formData.get("name") ?? ""),
-    price: String(formData.get("price") ?? ""),
   };
 
   const result = sizeSchema.safeParse(values);

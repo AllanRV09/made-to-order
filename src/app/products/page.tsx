@@ -7,7 +7,6 @@ import ButtonLink from "@/components/button-link";
 import { prisma } from "@/lib/prisma";
 import List from "@mui/material/List";
 import ListItem from "@mui/material/ListItem";
-import { formatMoney } from "@/lib/format-money";
 import ListItemLink from "@/components/list-item-link";
 
 async function ProductList() {
@@ -16,7 +15,7 @@ async function ProductList() {
   const products = await prisma.product.findMany({
     where: { businessId: user.businessId },
     include: {
-      sizes: { where: { active: true }, orderBy: { price: "asc" } },
+      sizes: { where: { active: true }, orderBy: { name: "asc" } },
     },
     orderBy: [{ active: "desc" }, { name: "asc" }],
   });
@@ -43,20 +42,13 @@ async function ProductList() {
                 </Typography>
               ) : (
                 product.sizes.map((size) => (
-                  <Stack
+                  <Typography
                     key={size.id}
-                    direction="row"
-                    spacing={2}
-                    sx={{
-                      justifyContent: "space-between",
-                      color: "text.secondary",
-                    }}
+                    variant="body2"
+                    sx={{ color: "text.secondary" }}
                   >
-                    <Typography variant="body2">{size.name}</Typography>
-                    <Typography variant="body2">
-                      {formatMoney(size.price)}
-                    </Typography>
-                  </Stack>
+                    {size.name}
+                  </Typography>
                 ))
               )}
             </Stack>

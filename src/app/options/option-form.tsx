@@ -51,17 +51,6 @@ export default function OptionForm({ action, initialValues }: OptionFormProps) {
           helperText={state.errors?.name?.[0]}
         />
 
-        <TextField
-          name="extraPrice"
-          label="Precio adicional"
-          required
-          defaultValue={state.values?.extraPrice ?? "0"}
-          error={Boolean(state.errors?.extraPrice)}
-          helperText={
-            state.errors?.extraPrice?.[0] ?? "Poné 0 si no cuesta más."
-          }
-          slotProps={{ htmlInput: { inputMode: "numeric" } }}
-        />
         <Button
           type="submit"
           variant="contained"

@@ -33,7 +33,6 @@ async function EditOption({ params }: OptionPageProps) {
           initialValues={{
             type: option.type,
             name: option.name,
-            extraPrice: String(option.extraPrice),
           }}
         />
       </FreshOnVisit>
