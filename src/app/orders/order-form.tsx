@@ -15,16 +15,22 @@ type OrderFormProps = {
     formData: FormData,
   ) => Promise<OrderFormState>;
   customers: CustomerOption[];
-  minDate: string;
+  minDate?: string;
+  initialValues?: OrderFormState["values"];
 };
 
 export default function OrderForm({
   action,
   customers,
   minDate,
+  initialValues,
 }: OrderFormProps) {
-  const [state, formAction, isPending] = useActionState(action, {});
-  const [customer, setCustomer] = useState<CustomerOption | null>(null);
+  const [state, formAction, isPending] = useActionState(action, {
+    values: initialValues,
+  });
+  const [customer, setCustomer] = useState<CustomerOption | null>(
+    customers.find((option) => option.id === initialValues?.customerId) ?? null,
+  );
 
   return (
     <form action={formAction} noValidate autoComplete="off">
