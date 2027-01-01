@@ -10,6 +10,8 @@ import ListItemLink from "@/components/list-item-link";
 import { formatDate, formatTime } from "@/lib/format-date";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/session";
+import { getOrderMissing } from "./order-missing";
+import { orderStatusLabels } from "./order-status-labels";
 
 async function OrderList() {
   const user = await requireUser();
@@ -19,7 +21,15 @@ async function OrderList() {
       businessId: user.businessId,
       status: { notIn: ["DELIVERED", "CANCELLED"] },
     },
-    include: { customer: true },
+    include: {
+      customer: true,
+      items: {
+        include: {
+          options: true,
+          product: { include: { sizes: { where: { active: true } } } },
+        },
+      },
+    },
     orderBy: [
       { pickupDate: "asc" },
       { pickupTime: { sort: "asc", nulls: "last" } },
@@ -41,6 +51,14 @@ async function OrderList() {
                   : formatDate(order.pickupDate)
               }
             />
+            <Typography
+              variant="body2"
+              sx={{ flexShrink: 0, color: "text.secondary" }}
+            >
+              {getOrderMissing(order.items).length > 0
+                ? "Incompleto"
+                : orderStatusLabels[order.status]}
+            </Typography>
           </ListItemLink>
         </ListItem>
       ))}
