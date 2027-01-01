@@ -1,0 +1,20 @@
+// Dates are saved at midnight UTC, so they must be read in UTC too
+const dateFormatter = new Intl.DateTimeFormat("es", {
+  weekday: "long",
+  day: "numeric",
+  month: "long",
+  timeZone: "UTC",
+});
+
+// "sábado, 2 de enero"
+export function formatDate(date: Date) {
+  return dateFormatter.format(date);
+}
+
+// "15:00" -> "3:00 p. m."
+export function formatTime(time: string) {
+  const [hours, minutes] = time.split(":");
+  const hour = Number(hours);
+
+  return `${hour % 12 || 12}:${minutes} ${hour < 12 ? "a. m." : "p. m."}`;
+}
