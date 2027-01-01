@@ -138,9 +138,9 @@ model OrderItem {
   product       Product?          @relation(fields: [productId], references: [id])
   productSizeId String?
   productSize   ProductSize?      @relation(fields: [productSizeId], references: [id])
-  productName   String?
+  productName   String
   sizeName      String?
-  basePrice     Int?
+  price         Int?
   quantity      Int               @default(1)
   notes         String?
   options       OrderItemOption[]
@@ -154,9 +154,8 @@ model OrderItemOption {
   orderItem   OrderItem   @relation(fields: [orderItemId], references: [id], onDelete: Cascade)
   optionId    String?
   option      Option?     @relation(fields: [optionId], references: [id])
-  type        OptionType?
+  type        OptionType
   name        String
-  extraPrice  Int         @default(0)
 
   @@index([orderItemId])
 }
