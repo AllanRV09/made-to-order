@@ -1,0 +1,72 @@
+import { Suspense } from "react";
+import Container from "@mui/material/Container";
+import List from "@mui/material/List";
+import ListItem from "@mui/material/ListItem";
+import ListItemText from "@mui/material/ListItemText";
+import Stack from "@mui/material/Stack";
+import Typography from "@mui/material/Typography";
+import ButtonLink from "@/components/button-link";
+import ListItemLink from "@/components/list-item-link";
+import { formatDate, formatTime } from "@/lib/format-date";
+import { prisma } from "@/lib/prisma";
+import { requireUser } from "@/lib/session";
+
+async function OrderList() {
+  const user = await requireUser();
+
+  const orders = await prisma.order.findMany({
+    where: {
+      businessId: user.businessId,
+      status: { notIn: ["DELIVERED", "CANCELLED"] },
+    },
+    include: { customer: true },
+    orderBy: [
+      { pickupDate: "asc" },
+      { pickupTime: { sort: "asc", nulls: "last" } },
+    ],
+  });
+
+  return orders.length === 0 ? (
+    <Typography>No hay pedidos por entregar.</Typography>
+  ) : (
+    <List>
+      {orders.map((order) => (
+        <ListItem key={order.id} divider disablePadding>
+          <ListItemLink href={`/orders/${order.id}`}>
+            <ListItemText
+              primary={order.customer.name}
+              secondary={
+                order.pickupTime
+                  ? `${formatDate(order.pickupDate)}, ${formatTime(order.pickupTime)}`
+                  : formatDate(order.pickupDate)
+              }
+            />
+          </ListItemLink>
+        </ListItem>
+      ))}
+    </List>
+  );
+}
+
+export default function OrdersPage() {
+  return (
+    <Container component="main" maxWidth="sm" sx={{ py: 4 }}>
+      <Stack spacing={3}>
+        <Typography variant="h4" component="h1">
+          Pedidos por entregar
+        </Typography>
+        <ButtonLink
+          href="/orders/new"
+          variant="contained"
+          size="large"
+          fullWidth
+        >
+          Nuevo pedido
+        </ButtonLink>
+        <Suspense fallback="Cargando...">
+          <OrderList />
+        </Suspense>
+      </Stack>
+    </Container>
+  );
+}

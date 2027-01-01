@@ -25,9 +25,17 @@ export default function HomePage() {
             <BusinessName />
           </Suspense>
         </Typography>
-        <Button variant="contained" size="large" fullWidth>
+        <ButtonLink
+          href="/orders/new"
+          variant="contained"
+          size="large"
+          fullWidth
+        >
           Nuevo pedido
-        </Button>
+        </ButtonLink>
+        <ButtonLink href="/orders" variant="outlined" size="large" fullWidth>
+          Pedidos por entregar
+        </ButtonLink>
         <ButtonLink href="/customers" variant="outlined" size="large" fullWidth>
           Clientes
         </ButtonLink>
