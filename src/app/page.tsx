@@ -40,6 +40,9 @@ export default function HomePage() {
         <ButtonLink href="/calendar" variant="outlined" size="large" fullWidth>
           Calendario
         </ButtonLink>
+        <ButtonLink href="/summary" variant="outlined" size="large" fullWidth>
+          Resumen del mes
+        </ButtonLink>
         <ButtonLink href="/customers" variant="outlined" size="large" fullWidth>
           Clientes
         </ButtonLink>
