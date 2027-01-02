@@ -138,7 +138,7 @@ export default function OrderPage({ params }: OrderPageProps) {
         <Suspense fallback="Cargando...">
           <OrderDetail params={params} />
         </Suspense>
-        <ButtonLink href="/orders" size="large" fullWidth>
+        <ButtonLink href="/" size="large" fullWidth>
           Ver todos los pedidos
         </ButtonLink>
       </Stack>

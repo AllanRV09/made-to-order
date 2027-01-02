@@ -39,7 +39,7 @@ export default function NewOrderPage() {
         <Suspense fallback="Cargando...">
           <NewOrder />
         </Suspense>
-        <ButtonLink href="/orders" size="large" fullWidth>
+        <ButtonLink href="/" size="large" fullWidth>
           Cancelar
         </ButtonLink>
       </Stack>

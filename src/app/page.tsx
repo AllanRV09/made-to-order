@@ -4,6 +4,7 @@ import Container from "@mui/material/Container";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { requireUser } from "@/lib/session";
+import Agenda from "./orders/agenda";
 import { logOut } from "./login/actions";
 import ButtonLink from "@/components/button-link";
 
@@ -33,8 +34,11 @@ export default function HomePage() {
         >
           Nuevo pedido
         </ButtonLink>
-        <ButtonLink href="/orders" variant="outlined" size="large" fullWidth>
-          Pedidos por entregar
+        <Suspense fallback="Cargando...">
+          <Agenda />
+        </Suspense>
+        <ButtonLink href="/calendar" variant="outlined" size="large" fullWidth>
+          Calendario
         </ButtonLink>
         <ButtonLink href="/customers" variant="outlined" size="large" fullWidth>
           Clientes
