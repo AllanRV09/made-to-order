@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { z } from "zod";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/session";
@@ -36,4 +36,43 @@ export async function createCustomer(
 
   revalidatePath("/customers");
   redirect("/customers");
+}
+
+export async function updateCustomer(
+  customerId: string,
+  _previousState: CustomerFormState,
+  formData: FormData,
+): Promise<CustomerFormState> {
+  const user = await requireUser();
+
+  const customer = await prisma.customer.findUnique({
+    where: { id: customerId, businessId: user.businessId },
+  });
+
+  if (!customer) {
+    notFound();
+  }
+
+  const values = {
+    name: String(formData.get("name") ?? ""),
+    phone: String(formData.get("phone") ?? ""),
+    notes: String(formData.get("notes") ?? ""),
+  };
+
+  const result = customerSchema.safeParse(values);
+
+  if (!result.success) {
+    return { errors: z.flattenError(result.error).fieldErrors, values };
+  }
+
+  await prisma.customer.update({
+    where: { id: customer.id },
+    data: result.data,
+  });
+
+  // Every list of orders shows the name of the customer
+  revalidatePath("/");
+  revalidatePath("/customers");
+  revalidatePath(`/customers/${customer.id}`);
+  redirect(`/customers/${customer.id}`);
 }

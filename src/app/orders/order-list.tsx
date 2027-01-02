@@ -14,6 +14,8 @@ type OrderListProps = {
   orders: ListedOrder[];
   // Not needed under a title that already says the day
   showDate?: boolean;
+  // Not needed in the history of one customer, where the date is the title
+  showCustomer?: boolean;
 };
 
 function getOrderLines(order: ListedOrder, showDate: boolean) {
@@ -41,11 +43,14 @@ function getOrderStatus(order: ListedOrder) {
 export default function OrderList({
   orders,
   showDate = false,
+  showCustomer = true,
 }: OrderListProps) {
   return (
     <List disablePadding>
       {orders.map((order) => {
         const { balance } = getOrderBalance(order.items, order.payments);
+        // Nobody owes a canceled order
+        const owes = balance > 0 && order.status !== "CANCELLED";
 
         return (
           <ListItem key={order.id} divider disablePadding>
@@ -54,9 +59,18 @@ export default function OrderList({
               sx={{ gap: 2, alignItems: "flex-start" }}
             >
               <ListItemText
-                primary={order.customer.name}
+                primary={
+                  showCustomer
+                    ? order.customer.name
+                    : formatDate(order.pickupDate)
+                }
                 secondary={getOrderLines(order, showDate)}
                 sx={{ whiteSpace: "pre-line" }}
+                slotProps={{
+                  primary: {
+                    sx: { "&::first-letter": { textTransform: "uppercase" } },
+                  },
+                }}
               />
               <Typography
                 variant="body2"
@@ -69,7 +83,7 @@ export default function OrderList({
                 }}
               >
                 {getOrderStatus(order)}
-                {balance > 0 && `\nDebe ${formatMoney(balance)}`}
+                {owes && `\nDebe ${formatMoney(balance)}`}
               </Typography>
             </ListItemLink>
           </ListItem>
