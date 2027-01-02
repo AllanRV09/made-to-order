@@ -4,6 +4,7 @@ import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import { requireUser } from "@/lib/session";
 import ButtonLink from "@/components/button-link";
+import ListItemLink from "@/components/list-item-link";
 import { prisma } from "@/lib/prisma";
 import List from "@mui/material/List";
 import ListItem from "@mui/material/ListItem";
@@ -22,11 +23,13 @@ async function CustomerList() {
   ) : (
     <List>
       {customers.map((customer) => (
-        <ListItem key={customer.id}>
-          <ListItemText
-            primary={customer.name}
-            secondary={customer.phone ?? "Sin teléfono"}
-          />
+        <ListItem key={customer.id} divider disablePadding>
+          <ListItemLink href={`/customers/${customer.id}`}>
+            <ListItemText
+              primary={customer.name}
+              secondary={customer.phone ?? "Sin teléfono"}
+            />
+          </ListItemLink>
         </ListItem>
       ))}
     </List>

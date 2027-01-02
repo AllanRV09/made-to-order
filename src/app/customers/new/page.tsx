@@ -2,7 +2,8 @@ import Container from "@mui/material/Container";
 import Stack from "@mui/material/Stack";
 import Typography from "@mui/material/Typography";
 import ButtonLink from "@/components/button-link";
-import CustomerForm from "./customer-form";
+import { createCustomer } from "../actions";
+import CustomerForm from "../customer-form";
 import FreshOnVisit from "@/components/fresh-on-visit";
 
 export default function NewCustomerPage() {
@@ -13,7 +14,7 @@ export default function NewCustomerPage() {
           Nuevo cliente
         </Typography>
         <FreshOnVisit>
-          <CustomerForm />
+          <CustomerForm action={createCustomer} />
         </FreshOnVisit>
         <ButtonLink href="/customers" size="large" fullWidth>
           Cancelar
