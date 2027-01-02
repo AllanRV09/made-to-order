@@ -10,11 +10,12 @@ import { formatDate, formatTime } from "@/lib/format-date";
 import { formatMoney } from "@/lib/format-money";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/session";
+import { getOrderBalance } from "../order-balance";
 import { getOrderMissing } from "../order-missing";
 import { orderStatusLabels } from "../order-status-labels";
-import { getOrderTotal } from "../order-total";
 import ItemList from "./items/item-list";
 import OrderActions from "./order-actions";
+import PaymentSummary from "./payments/payment-summary";
 
 type OrderPageProps = { params: Promise<{ id: string }> };
 
@@ -33,6 +34,7 @@ async function OrderDetail({ params }: OrderPageProps) {
         },
         orderBy: { id: "asc" },
       },
+      payments: { orderBy: { paidAt: "asc" } },
     },
   });
 
@@ -41,6 +43,7 @@ async function OrderDetail({ params }: OrderPageProps) {
   }
 
   const missing = getOrderMissing(order.items);
+  const { total, paid, balance } = getOrderBalance(order.items, order.payments);
 
   return (
     <Stack spacing={1}>
@@ -78,7 +81,7 @@ async function OrderDetail({ params }: OrderPageProps) {
               Total
             </Typography>
             <Typography variant="h6" component="p">
-              {formatMoney(getOrderTotal(order.items))}
+              {formatMoney(total)}
             </Typography>
           </Stack>
         </>
@@ -99,10 +102,30 @@ async function OrderDetail({ params }: OrderPageProps) {
           ))}
         </Alert>
       )}
+      {(total > 0 || paid > 0) && (
+        <>
+          <Typography variant="h6" component="h2" sx={{ pt: 2 }}>
+            Pagos
+          </Typography>
+          <PaymentSummary payments={order.payments} balance={balance} />
+          {balance > 0 && order.status !== "CANCELLED" && (
+            <ButtonLink
+              href={`/orders/${order.id}/payments/new`}
+              variant="outlined"
+              size="large"
+              fullWidth
+            >
+              {paid === 0 ? "Registrar adelanto" : "Registrar pago"}
+            </ButtonLink>
+          )}
+        </>
+      )}
       <OrderActions
         orderId={order.id}
         status={order.status}
         isComplete={missing.length === 0}
+        paid={paid}
+        balance={balance}
       />
     </Stack>
   );
