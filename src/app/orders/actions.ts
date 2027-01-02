@@ -60,7 +60,7 @@ export async function createOrder(
     data: { ...result.data, businessId: user.businessId },
   });
 
-  revalidatePath("/orders");
+  revalidatePath("/");
   redirect(`/orders/${order.id}`);
 }
 
@@ -99,7 +99,7 @@ export async function updateOrder(
     data: result.data,
   });
 
-  revalidatePath("/orders");
+  revalidatePath("/");
   revalidatePath(`/orders/${order.id}`);
   redirect(`/orders/${order.id}`);
 }
@@ -142,6 +142,6 @@ export async function changeOrderStatus(
     });
   }
 
-  revalidatePath("/orders");
+  revalidatePath("/");
   revalidatePath(`/orders/${order.id}`);
 }

@@ -57,7 +57,7 @@ export async function createPayment(
     data: { ...result.data, orderId: order.id },
   });
 
-  revalidatePath("/orders");
+  revalidatePath("/");
   revalidatePath(`/orders/${order.id}`);
   redirect(`/orders/${order.id}`);
 }
@@ -76,6 +76,6 @@ export async function deletePayment(paymentId: string) {
 
   await prisma.payment.delete({ where: { id: payment.id } });
 
-  revalidatePath("/orders");
+  revalidatePath("/");
   revalidatePath(`/orders/${payment.orderId}`);
 }

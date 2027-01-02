@@ -23,6 +23,17 @@ export function formatMoment(date: Date) {
   return momentFormatter.format(date);
 }
 
+const monthFormatter = new Intl.DateTimeFormat("es", {
+  month: "long",
+  year: "numeric",
+  timeZone: "UTC",
+});
+
+// "2027-01" -> "enero de 2027"
+export function formatMonth(month: string) {
+  return monthFormatter.format(new Date(`${month}-01`));
+}
+
 // "15:00" -> "3:00 p. m."
 export function formatTime(time: string) {
   const [hours, minutes] = time.split(":");
