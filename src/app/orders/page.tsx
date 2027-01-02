@@ -8,8 +8,10 @@ import Typography from "@mui/material/Typography";
 import ButtonLink from "@/components/button-link";
 import ListItemLink from "@/components/list-item-link";
 import { formatDate, formatTime } from "@/lib/format-date";
+import { formatMoney } from "@/lib/format-money";
 import { prisma } from "@/lib/prisma";
 import { requireUser } from "@/lib/session";
+import { getOrderBalance } from "./order-balance";
 import { getOrderMissing } from "./order-missing";
 import { orderStatusLabels } from "./order-status-labels";
 
@@ -29,6 +31,7 @@ async function OrderList() {
           product: { include: { sizes: { where: { active: true } } } },
         },
       },
+      payments: true,
     },
     orderBy: [
       { pickupDate: "asc" },
@@ -40,28 +43,38 @@ async function OrderList() {
     <Typography>No hay pedidos por entregar.</Typography>
   ) : (
     <List>
-      {orders.map((order) => (
-        <ListItem key={order.id} divider disablePadding>
-          <ListItemLink href={`/orders/${order.id}`}>
-            <ListItemText
-              primary={order.customer.name}
-              secondary={
-                order.pickupTime
-                  ? `${formatDate(order.pickupDate)}, ${formatTime(order.pickupTime)}`
-                  : formatDate(order.pickupDate)
-              }
-            />
-            <Typography
-              variant="body2"
-              sx={{ flexShrink: 0, color: "text.secondary" }}
-            >
-              {getOrderMissing(order.items).length > 0
-                ? "Incompleto"
-                : orderStatusLabels[order.status]}
-            </Typography>
-          </ListItemLink>
-        </ListItem>
-      ))}
+      {orders.map((order) => {
+        const { balance } = getOrderBalance(order.items, order.payments);
+
+        return (
+          <ListItem key={order.id} divider disablePadding>
+            <ListItemLink href={`/orders/${order.id}`}>
+              <ListItemText
+                primary={order.customer.name}
+                secondary={
+                  order.pickupTime
+                    ? `${formatDate(order.pickupDate)}, ${formatTime(order.pickupTime)}`
+                    : formatDate(order.pickupDate)
+                }
+              />
+              <Typography
+                variant="body2"
+                sx={{
+                  flexShrink: 0,
+                  color: "text.secondary",
+                  textAlign: "right",
+                  whiteSpace: "pre-line",
+                }}
+              >
+                {getOrderMissing(order.items).length > 0
+                  ? "Incompleto"
+                  : orderStatusLabels[order.status]}
+                {balance > 0 && `\nDebe ${formatMoney(balance)}`}
+              </Typography>
+            </ListItemLink>
+          </ListItem>
+        );
+      })}
     </List>
   );
 }

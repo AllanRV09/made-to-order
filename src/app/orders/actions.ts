@@ -134,7 +134,8 @@ export async function changeOrderStatus(
     getOrderMissing(order.items).length > 0;
 
   if (canMoveOrder(from, to) && !isBlocked) {
-    // Only if it is still in the status she saw, so a double tap moves it once
+    // Only if it is still in the status she saw: an old screen must not
+    // move back an order that was already delivered somewhere else
     await prisma.order.updateMany({
       where: { id: order.id, status: from },
       data: { status: to },
